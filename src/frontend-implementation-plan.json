@@ -1,0 +1,239 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "TalentHub Recruitment Agency Landing Page - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create hero section with heading, tagline, and stats showcase",
+      "acceptanceCriteria": [
+        "Hero section displays 'Shape Your Career' as main heading",
+        "Three stat cards show correct numbers with labels",
+        "Stats have visual icons or indicators",
+        "Section uses Electric Blue accent color per design system"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "create",
+          "description": "Create hero section component with 'Shape Your Career' heading, professional tagline, and three stat cards displaying '500+ Companies', '10K+ Placements', and '95% Success Rate'. Use generated icons from frontend/public/assets/generated/icon-companies.dim_64x64.png, frontend/public/assets/generated/icon-placements.dim_64x64.png, and frontend/public/assets/generated/icon-success.dim_64x64.png. Apply Electric Blue accent color (#0066FF or similar) for stats. Use hero background image from frontend/public/assets/generated/hero-bg.dim_1920x800.png."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render HeroSection component at the top of the landing page layout"
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement comprehensive registration form with 11 fields and dropdowns",
+      "acceptanceCriteria": [
+        "Form displays all 11 fields in logical order",
+        "Education dropdown includes complete Indian education system (10th/12th, Diploma, ITI, B.Tech/B.E., B.Sc, B.Com, BBA, BA, BCA, B.Pharm, MBBS, BDS, LLB, B.Arch, M.Tech/M.E., M.Sc, M.Com, MBA, MCA, MA, M.Pharm, MD/MS, LLM, PhD, Other)",
+        "Industry dropdown includes standard industry options",
+        "Job Role dropdown includes common job titles",
+        "City dropdown includes major Indian cities (Mumbai, Delhi, Bangalore, Hyderabad, Chennai, Kolkata, Pune, Ahmedabad, Jaipur, Surat, etc.)",
+        "State dropdown includes all 28 Indian states and 8 union territories",
+        "Year of Experience accepts numeric input only",
+        "Postal Code field validates 6-digit Indian pincode format"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/RegistrationForm.tsx",
+          "operation": "create",
+          "description": "Create comprehensive registration form component with 11 fields: Name (text), Email Address (email), Mobile Number (text), Education Qualification (dropdown with 10th/12th, Diploma, ITI, B.Tech/B.E., B.Sc, B.Com, BBA, BA, BCA, B.Pharm, MBBS, BDS, LLB, B.Arch, M.Tech/M.E., M.Sc, M.Com, MBA, MCA, MA, M.Pharm, MD/MS, LLM, PhD, Other), Industry (dropdown), Current Job Role/Title (dropdown), Year of Experience (numeric), Address (text), City (dropdown with Mumbai, Delhi, Bangalore, Hyderabad, Chennai, Kolkata, Pune, Ahmedabad, Jaipur, Surat, and other major Indian cities), State (dropdown with all 28 states and 8 union territories), Postal Code (text with 6-digit validation). Use floating card layout with dark left panel and white form area following Swiss minimalist aesthetic with Syne headings and Manrope body text."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render RegistrationForm component in the main landing page layout after the hero section"
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add resume/CV upload functionality with file validation",
+      "acceptanceCriteria": [
+        "File upload input accepts .pdf, .doc, and .docx files",
+        "Files larger than 5MB are rejected with clear error message",
+        "Invalid file types show appropriate validation error",
+        "Selected filename is displayed to user",
+        "Upload area has clear labeling and instructions"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/RegistrationForm.tsx",
+          "operation": "modify",
+          "description": "Add file upload input within the registration form supporting PDF and Word documents (.pdf, .doc, .docx) with 5MB maximum file size. Implement client-side validation for file type and size with user-friendly error messages. Display selected filename to user. Use the blob-storage component to handle file uploads by converting files to ExternalBlob format using ExternalBlob.fromBytes(). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useFileUpload.ts",
+          "operation": "create",
+          "description": "Create custom hook for file upload validation and handling. Validate file types (.pdf, .doc, .docx) and size (max 5MB). Return validation errors, selected file state, and file handling functions. Use the blob-storage component's ExternalBlob.fromBytes() method for file conversion. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement client-side validation for email and mobile number",
+      "acceptanceCriteria": [
+        "Email field validates standard email format (user@domain.com)",
+        "Mobile number validates Indian format with optional +91 country code",
+        "Mobile number accepts 10-digit format",
+        "Invalid entries show red error messages below the field",
+        "Form cannot be submitted with validation errors",
+        "Validation occurs on blur and on submit attempt"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/RegistrationForm.tsx",
+          "operation": "modify",
+          "description": "Add inline validation for Email Address (standard email format) and Mobile Number (Indian format: +91 XXXXX XXXXX or 10-digit number). Display red error messages below invalid fields. Prevent form submission when validation errors exist. Trigger validation on blur and submit events."
+        },
+        {
+          "path": "frontend/src/utils/validation.ts",
+          "operation": "create",
+          "description": "Create validation utility functions for email format and Indian mobile number format (supporting both +91 XXXXX XXXXX and 10-digit formats). Export validateEmail and validateMobileNumber functions that return boolean or error message strings."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Design form with floating card layout and Swiss minimalist aesthetic",
+      "acceptanceCriteria": [
+        "Form container has floating card appearance with shadow",
+        "Left panel has dark background with contrasting content",
+        "Form fields area has white/light background",
+        "Syne font used for headings",
+        "Manrope font used for body text",
+        "Electric Blue color used for primary buttons and accents",
+        "Design follows minimalist principles with adequate whitespace"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/RegistrationForm.tsx",
+          "operation": "modify",
+          "description": "Apply floating card layout with dark left panel and white form area. Use box-shadow for floating effect. Ensure left panel has dark background with contrasting text/content. Apply Syne font to headings and Manrope to body text. Use Electric Blue for primary button and accents. Maintain minimalist design with adequate whitespace."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Import Syne and Manrope fonts from Google Fonts or similar service. Define CSS custom properties for Electric Blue accent color. Set Syne as heading font family and Manrope as body font family in global styles."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme to include Syne and Manrope in fontFamily configuration. Add Electric Blue color to theme colors. Configure glassmorphism utilities if needed for backdrop blur effects."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement success state with animated checkmark after form submission",
+      "acceptanceCriteria": [
+        "Checkmark icon animates on successful submission",
+        "Success message confirms application was received",
+        "Form fields are cleared after successful submission",
+        "Success state is visible for appropriate duration",
+        "User can submit another application after success state"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/RegistrationForm.tsx",
+          "operation": "modify",
+          "description": "Add success state UI with animated checkmark icon and confirmation message after successful form submission via backend.submitApplication(). Clear all form fields after success. Display success state for 3-5 seconds before allowing new submission. Use CSS animations or framer-motion for checkmark animation."
+        },
+        {
+          "path": "frontend/src/components/SuccessAnimation.tsx",
+          "operation": "create",
+          "description": "Create reusable success animation component with animated checkmark icon. Use CSS animations or transitions for smooth appearance. Component should accept props for message text and visibility control."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create 'Why Choose TalentHub?' company overview section",
+      "acceptanceCriteria": [
+        "Section has dark background theme",
+        "'Why Choose TalentHub?' displays as section headline",
+        "Three feature cards are prominently displayed with titles and descriptions",
+        "Mission statement text emphasizes Pan-India presence and recruitment expertise",
+        "Four value point cards show icons and labels",
+        "Glassmorphism effect applied to cards (semi-transparent, backdrop blur)",
+        "Cards have smooth hover effects (scale, glow, or lift)",
+        "Section layout is visually balanced and professional"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CompanyOverview.tsx",
+          "operation": "create",
+          "description": "Create dark-themed company overview section with 'Why Choose TalentHub?' headline. Display three feature cards: Pan-India Network (using frontend/public/assets/generated/feature-network.dim_96x96.png), Personalized Matching (using frontend/public/assets/generated/feature-matching.dim_96x96.png), and Career Guidance (using frontend/public/assets/generated/feature-guidance.dim_96x96.png). Include detailed mission statement highlighting India-specific presence. Add four value point cards with icons: Industry Expertise (frontend/public/assets/generated/value-expertise.dim_48x48.png), Fast Turnaround (frontend/public/assets/generated/value-turnaround.dim_48x48.png), Confidential & Secure (frontend/public/assets/generated/value-secure.dim_48x48.png), and Post-Placement Support (frontend/public/assets/generated/value-support.dim_48x48.png). Apply glassmorphism design with backdrop blur and semi-transparency. Add smooth hover effects to cards (scale, glow, or lift)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render CompanyOverview component in the landing page layout, positioned after the registration form section"
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Ensure fully responsive design across all screen sizes",
+      "acceptanceCriteria": [
+        "Layout adapts smoothly from mobile (320px) to desktop (1920px+)",
+        "Form remains usable on mobile devices with proper touch targets",
+        "Hero stats stack vertically on mobile screens",
+        "Feature cards and value points reflow appropriately",
+        "Text remains readable at all breakpoints",
+        "Form fields are full-width on mobile",
+        "No horizontal scrolling on any screen size"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Add responsive design using Tailwind breakpoints (sm:, md:, lg:, xl:). Stack stat cards vertically on mobile, display horizontally on larger screens. Ensure hero background scales appropriately and text remains readable at all sizes."
+        },
+        {
+          "path": "frontend/src/components/RegistrationForm.tsx",
+          "operation": "modify",
+          "description": "Apply responsive layout: full-width form fields on mobile with adequate touch target sizes (min 44x44px). Adjust floating card layout for mobile - may need single column stacked layout. Use Tailwind responsive utilities for breakpoint-specific styling. Ensure form remains usable on smallest supported screens (320px)."
+        },
+        {
+          "path": "frontend/src/components/CompanyOverview.tsx",
+          "operation": "modify",
+          "description": "Implement responsive grid layout for feature cards and value points. Stack cards vertically on mobile, use 2-column or 3-column grid on tablet/desktop. Ensure glassmorphism effects and hover states work well on touch devices. Adjust text sizes for readability across breakpoints."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Use Indian-specific context for address fields",
+      "acceptanceCriteria": [
+        "Address field shows 'Flat/House No, Street Name' placeholder",
+        "City field shows 'Mumbai' placeholder",
+        "State dropdown includes: Andhra Pradesh, Arunachal Pradesh, Assam, Bihar, Chhattisgarh, Goa, Gujarat, Haryana, Himachal Pradesh, Jharkhand, Karnataka, Kerala, Madhya Pradesh, Maharashtra, Manipur, Meghalaya, Mizoram, Nagaland, Odisha, Punjab, Rajasthan, Sikkim, Tamil Nadu, Telangana, Tripura, Uttar Pradesh, Uttarakhand, West Bengal, Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Delhi, Jammu and Kashmir, Ladakh, Lakshadweep, Puducherry",
+        "Postal Code field shows '400001' placeholder",
+        "Postal Code validates exactly 6 numeric digits"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/RegistrationForm.tsx",
+          "operation": "modify",
+          "description": "Update Address field placeholder to 'Flat/House No, Street Name'. Set City field placeholder to 'Mumbai'. Update State dropdown to include all 28 Indian states (Andhra Pradesh, Arunachal Pradesh, Assam, Bihar, Chhattisgarh, Goa, Gujarat, Haryana, Himachal Pradesh, Jharkhand, Karnataka, Kerala, Madhya Pradesh, Maharashtra, Manipur, Meghalaya, Mizoram, Nagaland, Odisha, Punjab, Rajasthan, Sikkim, Tamil Nadu, Telangana, Tripura, Uttar Pradesh, Uttarakhand, West Bengal) and 8 union territories (Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Delhi, Jammu and Kashmir, Ladakh, Lakshadweep, Puducherry). Set Postal Code placeholder to '400001'."
+        },
+        {
+          "path": "frontend/src/utils/validation.ts",
+          "operation": "modify",
+          "description": "Add validatePostalCode function that validates exactly 6 numeric digits for Indian pincode format. Return boolean or error message string."
+        },
+        {
+          "path": "frontend/src/constants/indianData.ts",
+          "operation": "create",
+          "description": "Create constants file exporting arrays for Indian states (28 states), union territories (8 UTs), major cities, education qualifications, industries, and job roles. These will be used to populate dropdown options in the registration form."
+        }
+      ]
+    }
+  ]
+}

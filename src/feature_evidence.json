@@ -1,0 +1,187 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-hero-section-with-shape-your-career-heading-professional-tagline-and-stats-showcase-displaying-500-companies-10k-placements-and-95-success-rate-with-appropriate-icons-and-styling",
+      "featureTitle": "Create a hero section with 'Shape Your Career' heading, professional tagline, and stats showcase displaying '500+ Companies', '10K+ Placements', and '95% Success Rate' with appropriate icons and styling",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/HeroSection.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-comprehensive-registration-form-with-11-fields-name-text-email-address-email-input-mobile-number-text-with-indian-format-education-qualification-dropdown-industry-dropdown-current-job-role-title-dropdown-year-of-experience-numeric-address-text-city-dropdown-with-indian-cities-state-dropdown-with-28-states-and-8-union-territories-postal-code-text-with-6-digit-validation",
+      "featureTitle": "Implement comprehensive registration form with 11 fields: Name (text), Email Address (email input), Mobile Number (text with Indian format), Education Qualification (dropdown), Industry (dropdown), Current Job Role/Title (dropdown), Year of Experience (numeric), Address (text), City (dropdown with Indian cities), State (dropdown with 28 states and 8 union territories), Postal Code (text with 6-digit validation)",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/RegistrationForm.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-resume-cv-upload-functionality-supporting-both-pdf-and-word-documents-pdf-doc-docx-with-maximum-file-size-of-5mb-including-file-type-and-size-validation-with-user-friendly-error-messages",
+      "featureTitle": "Add resume/CV upload functionality supporting both PDF and Word documents (.pdf, .doc, .docx) with maximum file size of 5MB, including file type and size validation with user-friendly error messages",
+      "files": [
+        "frontend/src/components/RegistrationForm.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-client-side-validation-for-email-address-valid-email-format-and-mobile-number-indian-format-91-xxxxx-xxxxx-or-10-digit-number-with-inline-error-messages-displayed-below-invalid-fields",
+      "featureTitle": "Implement client-side validation for Email Address (valid email format) and Mobile Number (Indian format: +91 XXXXX XXXXX or 10-digit number), with inline error messages displayed below invalid fields",
+      "files": [
+        "frontend/src/components/RegistrationForm.tsx",
+        "frontend/src/utils/validation.ts"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-form-with-floating-card-layout-featuring-dark-left-panel-and-white-form-area-following-swiss-minimalist-aesthetic-with-syne-and-manrope-fonts-electric-blue-accent-color-and-glassmorphism-effects",
+      "featureTitle": "Design form with floating card layout featuring dark left panel and white form area, following Swiss minimalist aesthetic with Syne and Manrope fonts, Electric Blue accent color, and glassmorphism effects",
+      "files": [
+        "frontend/src/components/RegistrationForm.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-success-state-after-form-submission-with-animated-checkmark-icon-and-confirmation-message-clearing-the-form-and-showing-success-feedback-for-3-5-seconds-before-allowing-new-submission",
+      "featureTitle": "Implement success state after form submission with animated checkmark icon and confirmation message, clearing the form and showing success feedback for 3-5 seconds before allowing new submission",
+      "files": [
+        "frontend/src/components/RegistrationForm.tsx",
+        "frontend/src/components/SuccessAnimation.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-why-choose-talenthub-company-overview-section-with-dark-theme-featuring-headline-three-feature-cards-pan-india-network-personalized-matching-career-guidance-detailed-mission-statement-highlighting-india-specific-presence-and-four-value-points-with-icons-industry-expertise-fast-turnaround-confidential-secure-post-placement-support-using-glassmorphism-design-with-hover-effects",
+      "featureTitle": "Create 'Why Choose TalentHub?' company overview section with dark theme, featuring headline, three feature cards (Pan-India Network, Personalized Matching, Career Guidance), detailed mission statement highlighting India-specific presence, and four value points with icons (Industry Expertise, Fast Turnaround, Confidential & Secure, Post-Placement Support) using glassmorphism design with hover effects",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CompanyOverview.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-entire-landing-page-is-fully-responsive-across-mobile-tablet-and-desktop-screen-sizes-with-appropriate-breakpoints-stacking-form-fields-and-sections-vertically-on-smaller-screens-while-maintaining-readability-and-usability",
+      "featureTitle": "Ensure entire landing page is fully responsive across mobile, tablet, and desktop screen sizes with appropriate breakpoints, stacking form fields and sections vertically on smaller screens while maintaining readability and usability",
+      "files": [
+        "frontend/src/components/CompanyOverview.tsx",
+        "frontend/src/components/HeroSection.tsx",
+        "frontend/src/components/RegistrationForm.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-use-indian-specific-context-throughout-address-placeholder-flat-house-no-street-name-city-placeholder-mumbai-state-dropdown-with-all-indian-states-and-union-territories-postal-code-placeholder-400001-with-6-digit-validation",
+      "featureTitle": "Use Indian-specific context throughout: Address placeholder 'Flat/House No, Street Name', City placeholder 'Mumbai', State dropdown with all Indian states and union territories, Postal Code placeholder '400001' with 6-digit validation",
+      "files": [
+        "frontend/src/components/RegistrationForm.tsx",
+        "frontend/src/constants/indianData.ts",
+        "frontend/src/utils/validation.ts"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

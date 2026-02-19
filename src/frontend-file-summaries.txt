@@ -1,0 +1,13 @@
+{
+  "frontend/src/App.tsx": "Main application component that renders the complete landing page with HeroSection, RegistrationForm, CompanyOverview, and Footer components in sequence.",
+  "frontend/src/components/HeroSection.tsx": "Hero section component featuring \"Shape Your Career\" heading with background image, tagline, and three stat cards (500+ Companies, 10K+ Placements, 95% Success) with glassmorphism effects and responsive design.",
+  "frontend/src/components/RegistrationForm.tsx": "Comprehensive registration form with 11 fields (name, email, mobile, education, industry, job role, experience, address, city, state, postal code), resume upload functionality with file validation, client-side validation for all fields, floating card layout with dark left panel, and success state handling.",
+  "frontend/src/components/SuccessAnimation.tsx": "Success state component displaying animated checkmark icon and confirmation message after successful form submission with auto-redirect indication.",
+  "frontend/src/components/CompanyOverview.tsx": "Dark-themed company overview section with \"Why Choose TalentHub?\" headline, three feature cards with glassmorphism effects, mission statement, and four value point cards with hover animations.",
+  "frontend/src/components/Footer.tsx": "Footer component with copyright notice, dynamic year, and attribution link to caffeine.ai with UTM tracking parameters.",
+  "frontend/src/hooks/useQueries.ts": "React Query hook for submitting application data to the backend, handling form submission with proper type conversion and query invalidation.",
+  "frontend/src/utils/validation.ts": "Validation utility functions for email format, Indian mobile number format (supporting +91 prefix and 10-digit numbers), and 6-digit postal code validation.",
+  "frontend/src/constants/indianData.ts": "Constants file containing arrays for Indian education qualifications (10th to PhD), industries, job roles, major cities (50+ cities), and all 28 states plus 8 union territories.",
+  "frontend/src/index.css": "Global styles with Syne and Manrope Google Fonts, Electric Blue color tokens in OKLCH format for light and dark modes, custom utility classes, and scale-in animation for success state.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with Syne (headings) and Manrope (body) fonts, Electric Blue color token, and custom design system settings for Swiss minimalist aesthetic."
+}

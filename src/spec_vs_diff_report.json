@@ -1,0 +1,64 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-19T20:48:55.972Z",
+  "summary": "The implementation covers most frontend requirements comprehensively, including hero section, registration form, company overview, validation, responsive design, and Indian-specific context. However, there are critical missing backend requirements: the backend does not store all 11 required form fields (missing mobile, address, city, state, postalCode, education, industry, jobRole, experienceYears), and there are hallucinated features in the backend (monthlySalary field, PDF-only validation instead of supporting .doc/.docx).",
+  "missing_requirements": [
+    {
+      "id": "REQ-5",
+      "requirement": "Backend stores all form field values (name, email, mobile, education, industry, jobRole, experience, address, city, state, postalCode)",
+      "reason": "Backend ApplicationData type only stores id, user, name, email, resume, and monthlySalary. Missing fields: mobile, address, city, state, postalCode, education, industry, jobRole, experienceYears",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Support .doc and .docx file formats in addition to .pdf",
+      "reason": "Backend validates only PDF files (mimeType != 'application/pdf' causes trap), but requirement specifies support for .pdf, .doc, and .docx formats",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Maximum file size of 5MB for resume upload",
+      "reason": "Backend enforces 4MB limit (resume.size >= 4000000) instead of the required 5MB (5242880 bytes)",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend includes monthlySalary field calculated as nextId * 1000",
+      "reason": "No requirement or acceptance criteria mentions salary tracking or calculation. This field was not requested in the BuildRequest",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.95,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/CompanyOverview.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/HeroSection.tsx",
+    "frontend/src/components/RegistrationForm.tsx",
+    "frontend/src/components/SuccessAnimation.tsx",
+    "frontend/src/constants/indianData.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/validation.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

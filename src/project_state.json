@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Professional recruitment agency landing page for job seekers in India. Features include: hero section with stats, comprehensive 11-field registration form (name, email, mobile, education, industry, job role, experience, address, city, state, pincode), resume/CV upload (PDF/Word, max 5MB), Indian-specific dropdowns (states, cities, education qualifications, industries, job roles), client-side validation, company overview section with glassmorphism design, Swiss minimalist design (Syne/Manrope fonts, Electric Blue accents), Motoko backend for data storage, fully responsive.",
+  "architectural_notes": [
+    "Using Motoko backend on Internet Computer instead of MongoDB for data storage",
+    "Resume files stored as base64-encoded data in backend",
+    "Indian education system dropdown: 10th/12th, Diploma, ITI, various undergraduate/postgraduate degrees, PhD",
+    "Indian state dropdown includes all 28 states and 8 union territories",
+    "Indian city dropdown with major cities",
+    "6-digit pincode validation for Indian postal codes",
+    "Indian mobile number format: +91 followed by 10 digits"
+  ],
+  "known_issues": [
+    "Email verification requires third-party service integration (only format validation implemented)",
+    "Mobile number verification requires third-party SMS service (only format validation implemented)",
+    "No LLM integration available on this platform (Emergent LLM key not usable)"
+  ],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Professional recruitment agency hero background image showing diverse professionals in modern office setting, subtle and not distracting from content (hero-bg.dim_1920x800.png)\n- Icon illustration for Companies stat - simple building or office building icon in Electric Blue (icon-companies.dim_64x64.png)\n- Icon illustration for Placements stat - handshake or checkmark icon in Electric Blue (icon-placements.dim_64x64.png)\n- Icon illustration for Success Rate stat - upward trending graph or target icon in Electric Blue (icon-success.dim_64x64.png)\n- Icon illustration for Pan-India Network feature - India map outline or network nodes icon (feature-network.dim_96x96.png)\n- Icon illustration for Personalized Matching feature - puzzle pieces or profile matching icon (feature-matching.dim_96x96.png)\n- Icon illustration for Career Guidance feature - compass or guiding star icon (feature-guidance.dim_96x96.png)\n- Icon for Industry Expertise value point - lightbulb or expert badge icon (value-expertise.dim_48x48.png)\n- Icon for Fast Turnaround value point - clock or speed icon (value-turnaround.dim_48x48.png)\n- Icon for Confidential & Secure value point - lock or shield icon (value-secure.dim_48x48.png)\n- Icon for Post-Placement Support value point - support or helping hands icon (value-support.dim_48x48.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-hero-section-with-shape-your-career-heading-professional-tagline-and-stats-showcase-displaying-500-companies-10k-placements-and-95-success-rate-with-appropriate-icons-and-styling",
+      "title": "Create a hero section with 'Shape Your Career' heading, professional tagline, and stats showcase displaying '500+ Companies', '10K+ Placements', and '95% Success Rate' with appropriate icons and styling",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-comprehensive-registration-form-with-11-fields-name-text-email-address-email-input-mobile-number-text-with-indian-format-education-qualification-dropdown-industry-dropdown-current-job-role-title-dropdown-year-of-experience-numeric-address-text-city-dropdown-with-indian-cities-state-dropdown-with-28-states-and-8-union-territories-postal-code-text-with-6-digit-validation",
+      "title": "Implement comprehensive registration form with 11 fields: Name (text), Email Address (email input), Mobile Number (text with Indian format), Education Qualification (dropdown), Industry (dropdown), Current Job Role/Title (dropdown), Year of Experience (numeric), Address (text), City (dropdown with Indian cities), State (dropdown with 28 states and 8 union territories), Postal Code (text with 6-digit validation)",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-resume-cv-upload-functionality-supporting-both-pdf-and-word-documents-pdf-doc-docx-with-maximum-file-size-of-5mb-including-file-type-and-size-validation-with-user-friendly-error-messages",
+      "title": "Add resume/CV upload functionality supporting both PDF and Word documents (.pdf, .doc, .docx) with maximum file size of 5MB, including file type and size validation with user-friendly error messages",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-client-side-validation-for-email-address-valid-email-format-and-mobile-number-indian-format-91-xxxxx-xxxxx-or-10-digit-number-with-inline-error-messages-displayed-below-invalid-fields",
+      "title": "Implement client-side validation for Email Address (valid email format) and Mobile Number (Indian format: +91 XXXXX XXXXX or 10-digit number), with inline error messages displayed below invalid fields",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-form-with-floating-card-layout-featuring-dark-left-panel-and-white-form-area-following-swiss-minimalist-aesthetic-with-syne-and-manrope-fonts-electric-blue-accent-color-and-glassmorphism-effects",
+      "title": "Design form with floating card layout featuring dark left panel and white form area, following Swiss minimalist aesthetic with Syne and Manrope fonts, Electric Blue accent color, and glassmorphism effects",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-success-state-after-form-submission-with-animated-checkmark-icon-and-confirmation-message-clearing-the-form-and-showing-success-feedback-for-3-5-seconds-before-allowing-new-submission",
+      "title": "Implement success state after form submission with animated checkmark icon and confirmation message, clearing the form and showing success feedback for 3-5 seconds before allowing new submission",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-why-choose-talenthub-company-overview-section-with-dark-theme-featuring-headline-three-feature-cards-pan-india-network-personalized-matching-career-guidance-detailed-mission-statement-highlighting-india-specific-presence-and-four-value-points-with-icons-industry-expertise-fast-turnaround-confidential-secure-post-placement-support-using-glassmorphism-design-with-hover-effects",
+      "title": "Create 'Why Choose TalentHub?' company overview section with dark theme, featuring headline, three feature cards (Pan-India Network, Personalized Matching, Career Guidance), detailed mission statement highlighting India-specific presence, and four value points with icons (Industry Expertise, Fast Turnaround, Confidential & Secure, Post-Placement Support) using glassmorphism design with hover effects",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-entire-landing-page-is-fully-responsive-across-mobile-tablet-and-desktop-screen-sizes-with-appropriate-breakpoints-stacking-form-fields-and-sections-vertically-on-smaller-screens-while-maintaining-readability-and-usability",
+      "title": "Ensure entire landing page is fully responsive across mobile, tablet, and desktop screen sizes with appropriate breakpoints, stacking form fields and sections vertically on smaller screens while maintaining readability and usability",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-indian-specific-context-throughout-address-placeholder-flat-house-no-street-name-city-placeholder-mumbai-state-dropdown-with-all-indian-states-and-union-territories-postal-code-placeholder-400001-with-6-digit-validation",
+      "title": "Use Indian-specific context throughout: Address placeholder 'Flat/House No, Street Name', City placeholder 'Mumbai', State dropdown with all Indian states and union territories, Postal Code placeholder '400001' with 6-digit validation",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Hero section with 'Shape Your Career' heading and stats showcase (500+ Companies, 10K+ Placements, 95% Success)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "11-field registration form with Indian context (name, email, mobile, education dropdown, industry dropdown, job role dropdown, numeric experience, address, city dropdown, state dropdown, pincode)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Resume/CV upload supporting PDF and Word documents with max 5MB file size validation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Client-side validation for email format, Indian mobile number format (+91 XXXXX XXXXX), file type and size",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Backend API endpoints: POST /api/applications (create with multipart form data), GET /api/applications (retrieve all)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Company overview section with 'Why Choose TalentHub?' featuring 3 feature cards, mission statement, and 4 value points with glassmorphism design",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Swiss minimalist design using Syne/Manrope fonts with Electric Blue accents, floating card form, dark left panel, success state with animated checkmark",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Fully responsive design for all screen sizes",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Create backend API endpoint to store registration form submissions including all 11 form fields and the uploaded resume file (encoded as base64 or stored as bytes), with endpoint to retrieve all stored applications",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "TalentHub",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

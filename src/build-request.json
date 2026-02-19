@@ -1,0 +1,260 @@
+{
+  "kind": "build_request",
+  "title": "Build TalentHub Recruitment Agency Landing Page",
+  "projectName": "TalentHub Recruitment",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a hero section with 'Shape Your Career' heading, professional tagline, and stats showcase displaying '500+ Companies', '10K+ Placements', and '95% Success Rate' with appropriate icons and styling",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Hero section with \"Shape Your Career\" heading, stats showcase (500+ Companies, 10K+ Placements, 95% Success)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero section displays 'Shape Your Career' as main heading",
+        "Three stat cards show correct numbers with labels",
+        "Stats have visual icons or indicators",
+        "Section uses Electric Blue accent color per design system"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement comprehensive registration form with 11 fields: Name (text), Email Address (email input), Mobile Number (text with Indian format), Education Qualification (dropdown), Industry (dropdown), Current Job Role/Title (dropdown), Year of Experience (numeric), Address (text), City (dropdown with Indian cities), State (dropdown with 28 states and 8 union territories), Postal Code (text with 6-digit validation)",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "The form should contain: Name: Email Address: (email authentication required) Mobile Number: (Mobile number verification required) Education Qualification: Please show the education qualification in Dropdown. Industry: Please show industry list in drop down list: Current Job Role/Title: Please show job role/title in drop down list Year of Experience: This should be numeric format Address: City: State: Postal Code."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form displays all 11 fields in logical order",
+        "Education dropdown includes complete Indian education system (10th/12th, Diploma, ITI, B.Tech/B.E., B.Sc, B.Com, BBA, BA, BCA, B.Pharm, MBBS, BDS, LLB, B.Arch, M.Tech/M.E., M.Sc, M.Com, MBA, MCA, MA, M.Pharm, MD/MS, LLM, PhD, Other)",
+        "Industry dropdown includes standard industry options",
+        "Job Role dropdown includes common job titles",
+        "City dropdown includes major Indian cities (Mumbai, Delhi, Bangalore, Hyderabad, Chennai, Kolkata, Pune, Ahmedabad, Jaipur, Surat, etc.)",
+        "State dropdown includes all 28 Indian states and 8 union territories",
+        "Year of Experience accepts numeric input only",
+        "Postal Code field validates 6-digit Indian pincode format"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add resume/CV upload functionality supporting both PDF and Word documents (.pdf, .doc, .docx) with maximum file size of 5MB, including file type and size validation with user-friendly error messages",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Along with the form should include resume/CV attachment option. Allow to upload both PDF and Word document.",
+          "Resume/CV upload supporting PDF and Word documents (max 5MB)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "File upload input accepts .pdf, .doc, and .docx files",
+        "Files larger than 5MB are rejected with clear error message",
+        "Invalid file types show appropriate validation error",
+        "Selected filename is displayed to user",
+        "Upload area has clear labeling and instructions"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement client-side validation for Email Address (valid email format) and Mobile Number (Indian format: +91 XXXXX XXXXX or 10-digit number), with inline error messages displayed below invalid fields",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Email Address: (email authentication required)",
+          "Mobile Number: (Mobile number verification required)",
+          "Mobile Number - Indian format validation: Format: +91 XXXXX XXXXX"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Email field validates standard email format (user@domain.com)",
+        "Mobile number validates Indian format with optional +91 country code",
+        "Mobile number accepts 10-digit format",
+        "Invalid entries show red error messages below the field",
+        "Form cannot be submitted with validation errors",
+        "Validation occurs on blur and on submit attempt"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create backend API endpoint to store registration form submissions including all 11 form fields and the uploaded resume file (encoded as base64 or stored as bytes), with endpoint to retrieve all stored applications",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "The landing page should include a registration form and store the data in data base.",
+          "POST /api/applications - Creates application with multipart form data",
+          "GET /api/applications - Retrieves all applications"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores all form field values (name, email, mobile, education, industry, jobRole, experience, address, city, state, postalCode)",
+        "Resume file is stored with the application record",
+        "Each submission gets a unique identifier",
+        "Query function exists to retrieve all applications",
+        "Backend validates required fields before storing"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Design form with floating card layout featuring dark left panel and white form area, following Swiss minimalist aesthetic with Syne and Manrope fonts, Electric Blue accent color, and glassmorphism effects",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Professional recruitment agency landing page with Swiss minimalist design (Syne + Manrope fonts, Electric Blue accents)",
+          "Floating card form design with dark left panel"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form container has floating card appearance with shadow",
+        "Left panel has dark background with contrasting content",
+        "Form fields area has white/light background",
+        "Syne font used for headings",
+        "Manrope font used for body text",
+        "Electric Blue color used for primary buttons and accents",
+        "Design follows minimalist principles with adequate whitespace"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement success state after form submission with animated checkmark icon and confirmation message, clearing the form and showing success feedback for 3-5 seconds before allowing new submission",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Success state with animated checkmark"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkmark icon animates on successful submission",
+        "Success message confirms application was received",
+        "Form fields are cleared after successful submission",
+        "Success state is visible for appropriate duration",
+        "User can submit another application after success state"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create 'Why Choose TalentHub?' company overview section with dark theme, featuring headline, three feature cards (Pan-India Network, Personalized Matching, Career Guidance), detailed mission statement highlighting India-specific presence, and four value points with icons (Industry Expertise, Fast Turnaround, Confidential & Secure, Post-Placement Support) using glassmorphism design with hover effects",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "New Company Overview Section - Professional dark-themed section featuring: \"Why Choose TalentHub?\" headline, Three feature cards: Pan-India Network, Personalized Matching, Career Guidance, Detailed mission statement highlighting India-specific presence, Four key value points with icons (Industry Expertise, Fast Turnaround, Confidential & Secure, Post-Placement Support), Glassmorphism design with hover effects"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Section has dark background theme",
+        "'Why Choose TalentHub?' displays as section headline",
+        "Three feature cards are prominently displayed with titles and descriptions",
+        "Mission statement text emphasizes Pan-India presence and recruitment expertise",
+        "Four value point cards show icons and labels",
+        "Glassmorphism effect applied to cards (semi-transparent, backdrop blur)",
+        "Cards have smooth hover effects (scale, glow, or lift)",
+        "Section layout is visually balanced and professional"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Ensure entire landing page is fully responsive across mobile, tablet, and desktop screen sizes with appropriate breakpoints, stacking form fields and sections vertically on smaller screens while maintaining readability and usability",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Fully responsive design",
+          "Fully responsive design for all screen sizes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Layout adapts smoothly from mobile (320px) to desktop (1920px+)",
+        "Form remains usable on mobile devices with proper touch targets",
+        "Hero stats stack vertically on mobile screens",
+        "Feature cards and value points reflow appropriately",
+        "Text remains readable at all breakpoints",
+        "Form fields are full-width on mobile",
+        "No horizontal scrolling on any screen size"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Use Indian-specific context throughout: Address placeholder 'Flat/House No, Street Name', City placeholder 'Mumbai', State dropdown with all Indian states and union territories, Postal Code placeholder '400001' with 6-digit validation",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Address Fields - Indian context: Address placeholder: \"Flat/House No, Street Name\", City placeholder: \"Mumbai\" use Indian cities in dropdown list, State: Dropdown with all 28 states and 8 union territories, Pincode: 6-digit validation with placeholder \"400001\""
+        ]
+      },
+      "acceptanceCriteria": [
+        "Address field shows 'Flat/House No, Street Name' placeholder",
+        "City field shows 'Mumbai' placeholder",
+        "State dropdown includes: Andhra Pradesh, Arunachal Pradesh, Assam, Bihar, Chhattisgarh, Goa, Gujarat, Haryana, Himachal Pradesh, Jharkhand, Karnataka, Kerala, Madhya Pradesh, Maharashtra, Manipur, Meghalaya, Mizoram, Nagaland, Odisha, Punjab, Rajasthan, Sikkim, Tamil Nadu, Telangana, Tripura, Uttar Pradesh, Uttarakhand, West Bengal, Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Delhi, Jammu and Kashmir, Ladakh, Lakshadweep, Puducherry",
+        "Postal Code field shows '400001' placeholder",
+        "Postal Code validates exactly 6 numeric digits"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Motoko backend for data storage (not MongoDB)",
+    "Implement only client-side validation for email and mobile formats (no real-time verification via SMS/email services)",
+    "Do not integrate external LLM services",
+    "Do not modify Internet Identity integration files",
+    "Store resume files as base64-encoded data or bytes in backend",
+    "Maximum file upload size is 5MB",
+    "Support only .pdf, .doc, and .docx file formats for resume upload"
+  ],
+  "nonGoals": [
+    "Real-time email verification via SMTP or third-party services",
+    "Real-time mobile number verification via SMS",
+    "Integration with OpenAI or other LLM services",
+    "MongoDB database integration",
+    "Admin dashboard for viewing applications (only GET endpoint provided)",
+    "Email notifications to applicants or recruiters",
+    "Payment processing",
+    "Multi-language support"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Professional recruitment agency hero background image showing diverse professionals in modern office setting, subtle and not distracting from content (hero-bg.dim_1920x800.png)",
+      "Icon illustration for Companies stat - simple building or office building icon in Electric Blue (icon-companies.dim_64x64.png)",
+      "Icon illustration for Placements stat - handshake or checkmark icon in Electric Blue (icon-placements.dim_64x64.png)",
+      "Icon illustration for Success Rate stat - upward trending graph or target icon in Electric Blue (icon-success.dim_64x64.png)",
+      "Icon illustration for Pan-India Network feature - India map outline or network nodes icon (feature-network.dim_96x96.png)",
+      "Icon illustration for Personalized Matching feature - puzzle pieces or profile matching icon (feature-matching.dim_96x96.png)",
+      "Icon illustration for Career Guidance feature - compass or guiding star icon (feature-guidance.dim_96x96.png)",
+      "Icon for Industry Expertise value point - lightbulb or expert badge icon (value-expertise.dim_48x48.png)",
+      "Icon for Fast Turnaround value point - clock or speed icon (value-turnaround.dim_48x48.png)",
+      "Icon for Confidential & Secure value point - lock or shield icon (value-secure.dim_48x48.png)",
+      "Icon for Post-Placement Support value point - support or helping hands icon (value-support.dim_48x48.png)"
+    ],
+    "edits": []
+  }
+}
